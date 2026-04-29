@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="蛇蛇学院 - 零基础也能轻松学 Python！像玩游戏一样闯关学编程">
+  <title>🐍 蛇蛇学院 - Python 趣味学习</title>
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- ========== 首页 ========== -->
+  <div id="page-home" class="page active">
+    <div class="home-wrap">
+      <div class="home-logo">🐍</div>
+      <h1 class="home-title"><span class="accent">蛇蛇</span>学院</h1>
+      <p class="home-sub">和小蛇一起，从零开始学 Python 🌱<br>不用怕犯错，每一步都有鼓励等着你！</p>
+      <div class="home-input-row">
+        <input class="input" id="home-nickname" placeholder="取个可爱的昵称吧 🎈" maxlength="12">
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="PyQuiz.app.goMap()" style="width:100%;max-width:400px">
+        🌟 开始学习之旅
+      </button>
+      <div class="home-stats">
+        <div><span class="home-stat-val" style="color:var(--green)">7</span>趣味关卡</div>
+        <div><span class="home-stat-val" style="color:var(--purple)">100+</span>精选题目</div>
+        <div><span class="home-stat-val" style="color:var(--pink)">0</span>需要基础</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 关卡地图 ========== -->
+  <div id="page-map" class="page">
+    <div class="container">
+      <div class="map-header">
+        <div class="user-info">
+          <div class="level-badge" id="map-level">1</div>
+          <div>
+            <div class="user-name" id="map-name">小蛇同学</div>
+            <div class="user-title" id="map-title">🌱 Python 萌新</div>
+          </div>
+        </div>
+        <div class="streak-badge" id="map-streak">🔥 连续学习 0 天</div>
+        <div class="xp-section">
+          <div class="xp-label">
+            <span>经验值</span>
+            <span id="map-xp-label">0 / 100 XP</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="map-xp-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="chapter-path" id="chapter-path"></div>
+    </div>
+  </div>
+
+  <!-- ========== 答题页 ========== -->
+  <div id="page-quiz" class="page">
+    <div class="container">
+      <div class="quiz-top">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="quiz-back" onclick="PyQuiz.app.goMap()">←</button>
+          <span class="quiz-label" id="quiz-chapter">🌱 初识 Python</span>
+        </div>
+        <div class="quiz-label" id="quiz-progress">1 / 15</div>
+      </div>
+      <div class="quiz-pbar">
+        <div class="progress-bar">
+          <div class="progress-fill" id="quiz-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="q-wrap" id="q-card"></div>
+    </div>
+  </div>
+
+  <!-- ========== 结果页 ========== -->
+  <div id="page-result" class="page">
+    <div class="result-wrap" id="result-content"></div>
+  </div>
+
+  <!-- ========== 错题总结页 ========== -->
+  <div id="page-review" class="page">
+    <div class="container">
+      <div class="review-header">
+        <div class="review-title">📝 错题总结</div>
+        <div class="review-subtitle">共 <span id="review-count">0</span> 道错题，看看解析，下次就能答对！</div>
+      </div>
+      <div class="review-list" id="review-list"></div>
+      <div class="review-actions">
+        <button class="btn btn-secondary btn-sm" onclick="PyQuiz.app.backToResult()">← 返回结果</button>
+        <button class="btn btn-primary btn-sm" onclick="PyQuiz.app.goMap()">📋 返回地图</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

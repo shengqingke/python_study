@@ -13,15 +13,89 @@ PyQuiz.renderer = (function() {
 
   function highlightCode(code) {
     if (!code) return '';
-    var escaped = escapeHtml(code);
-    // Basic Python syntax highlighting
-    escaped = escaped
-      .replace(/(#.*)/g, '<span class="cmt">$1</span>')
-      .replace(/\b(print|input|int|float|str|len|type|range|list|dict|set|tuple|open|import|from|as)\b/g, '<span class="bi">$1</span>')
-      .replace(/\b(def|return|if|elif|else|for|while|in|not|and|or|True|False|None|class|try|except|finally|with|break|continue|pass|lambda|is)\b/g, '<span class="kw">$1</span>')
-      .replace(/(&#39;[^&#]*?&#39;|&quot;[^&]*?&quot;)/g, '<span class="str">$1</span>')
-      .replace(/\b(\d+\.?\d*)\b/g, '<span class="num">$1</span>');
-    return escaped;
+    // Split by lines, highlight each line independently to avoid cross-line issues
+    var lines = code.split('\n');
+    var result = [];
+    for (var i = 0; i < lines.length; i++) {
+      result.push(highlightLine(lines[i]));
+    }
+    return result.join('\n');
+  }
+
+  function highlightLine(line) {
+    // Use a token-based approach: collect tokens with their types, then render
+    var tokens = [];
+    var remaining = line;
+    var pos = 0;
+
+    while (pos < line.length) {
+      var ch = line[pos];
+
+      // Comments
+      if (ch === '#') {
+        tokens.push({ type: 'cmt', text: line.slice(pos) });
+        pos = line.length;
+        continue;
+      }
+
+      // Strings (single or double quotes)
+      if (ch === "'" || ch === '"') {
+        var quote = ch;
+        var end = line.indexOf(quote, pos + 1);
+        if (end === -1) end = line.length - 1;
+        tokens.push({ type: 'str', text: line.slice(pos, end + 1) });
+        pos = end + 1;
+        continue;
+      }
+
+      // Words (identifiers, keywords, builtins)
+      if (/[a-zA-Z_]/.test(ch)) {
+        var word = '';
+        var start = pos;
+        while (pos < line.length && /[a-zA-Z0-9_]/.test(line[pos])) {
+          word += line[pos];
+          pos++;
+        }
+        var builtins = ['print','input','int','float','str','len','type','range','list','dict','set','tuple','open','import','from','as','abs','max','min','sum','sorted','enumerate','zip','map','filter','bool','round','format','super','isinstance','hasattr','getattr'];
+        var keywords = ['def','return','if','elif','else','for','while','in','not','and','or','True','False','None','class','try','except','finally','with','break','continue','pass','lambda','is','yield','raise','del','global','nonlocal','assert'];
+        if (keywords.indexOf(word) !== -1) {
+          tokens.push({ type: 'kw', text: word });
+        } else if (builtins.indexOf(word) !== -1) {
+          tokens.push({ type: 'bi', text: word });
+        } else {
+          tokens.push({ type: 'plain', text: word });
+        }
+        continue;
+      }
+
+      // Numbers
+      if (/[0-9]/.test(ch)) {
+        var num = '';
+        while (pos < line.length && /[0-9.]/.test(line[pos])) {
+          num += line[pos];
+          pos++;
+        }
+        tokens.push({ type: 'num', text: num });
+        continue;
+      }
+
+      // Everything else (operators, spaces, etc.)
+      tokens.push({ type: 'plain', text: ch });
+      pos++;
+    }
+
+    // Render tokens to HTML
+    var html = '';
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      var escaped = escapeHtml(t.text);
+      if (t.type === 'plain') {
+        html += escaped;
+      } else {
+        html += '<span class="' + t.type + '">' + escaped + '</span>';
+      }
+    }
+    return html;
   }
 
   function formatTime(seconds) {

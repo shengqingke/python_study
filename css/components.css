@@ -46,7 +46,8 @@
 
 /* Code Block */
 .code-block { background: var(--bg-code); border-radius: var(--radius-md); padding: 16px 20px;
-  font-family: var(--font-mono); font-size: .85rem; line-height: 1.8; color: #dfe6e9; overflow-x: auto; }
+  font-family: var(--font-mono); font-size: .85rem; line-height: 1.8; color: #dfe6e9; overflow-x: auto;
+  white-space: pre-wrap; word-break: break-word; }
 .code-block .kw { color: #ff7675; }
 .code-block .str { color: #74b9ff; }
 .code-block .fn { color: #a29bfe; }

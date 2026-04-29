@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 蛇蛇学院 - 明亮版原型</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#faf8f5;color:#2d3436;min-height:100vh}
+.page{display:none;min-height:100vh}.page.active{display:flex}
+.container{max-width:880px;margin:0 auto;padding:24px;width:100%}
+
+/* ===== HOME ===== */
+#home{align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg,#e8f5e9 0%,#faf8f5 60%)}
+.home-logo{font-size:5rem;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-15px) rotate(-5deg)}60%{transform:translateY(-5px) rotate(3deg)}}
+.home-title{font-size:2.8rem;font-weight:800;margin:12px 0 8px;color:#2d3436}
+.text-green{color:#00b894}
+.home-sub{color:#636e72;font-size:1.05rem;margin-bottom:36px;line-height:1.7}
+.input-row{display:flex;gap:12px;max-width:400px;margin:0 auto 20px}
+.input{flex:1;padding:14px 20px;background:#fff;border:2px solid #dfe6e9;
+  border-radius:14px;font-size:1rem;outline:none;text-align:center;font-family:inherit;color:#2d3436}
+.input:focus{border-color:#00b894;box-shadow:0 0 0 3px rgba(0,184,148,.15)}
+.input::placeholder{color:#b2bec3}
+.btn{padding:14px 32px;border-radius:14px;font-weight:700;font-size:1rem;cursor:pointer;border:none;
+  transition:all .2s;font-family:inherit}
+.btn-primary{background:#00b894;color:#fff;box-shadow:0 4px 12px rgba(0,184,148,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,184,148,.4);background:#00a884}
+.btn-secondary{background:#fff;color:#2d3436;border:2px solid #dfe6e9}
+.btn-secondary:hover{border-color:#00b894;color:#00b894}
+.btn-accent{background:#fd79a8;color:#fff;box-shadow:0 4px 12px rgba(253,121,168,.3)}
+.btn-sm{padding:10px 20px;font-size:.875rem}
+
+/* ===== MAP ===== */
+#map{flex-direction:column;background:linear-gradient(180deg,#fff9f0 0%,#faf8f5 40%)}
+.map-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px;
+  background:#fff;padding:16px 24px;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.user-info{display:flex;align-items:center;gap:12px}
+.level-badge{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#00b894,#55efc4);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff}
+.user-name{font-weight:700;font-size:1.1rem}
+.user-title{font-size:.75rem;color:#636e72}
+.streak{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600;color:#e17055}
+.xp-section{min-width:200px}
+.xp-label{font-size:.75rem;color:#b2bec3;display:flex;justify-content:space-between;margin-bottom:4px}
+.xp-bar{height:10px;background:#eee;border-radius:99px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,#00b894,#55efc4);border-radius:99px;transition:width .5s}
+
+.chapter-path{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:500px;margin:0 auto}
+.ch-card{width:100%;background:#fff;border:2px solid #eee;border-radius:20px;padding:20px 24px;
+  cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:16px;position:relative}
+.ch-card:hover{transform:scale(1.02);border-color:#00b894;box-shadow:0 6px 20px rgba(0,184,148,.12)}
+.ch-card.locked{opacity:.45;cursor:not-allowed}
+.ch-card.locked:hover{transform:none;border-color:#eee;box-shadow:none}
+.ch-icon-wrap{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;flex-shrink:0}
+.ch-body{flex:1}
+.ch-title{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.ch-desc{font-size:.8rem;color:#636e72;line-height:1.4}
+.ch-right{text-align:right;flex-shrink:0}
+.ch-prog{font-size:.7rem;color:#b2bec3;margin-bottom:4px}
+.stars{display:flex;gap:2px}.star{color:#dfe6e9;font-size:.9rem}.star.on{color:#fdcb6e}
+.path-line{width:3px;height:20px;background:#dfe6e9;border-radius:99px}
+.ch-lock{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.1rem}
+.ch-colors-0{background:linear-gradient(135deg,#e8f8f5,#fff)}.ch-colors-0 .ch-icon-wrap{background:#d5f5e3}
+.ch-colors-1{background:linear-gradient(135deg,#ede7f6,#fff)}.ch-colors-1 .ch-icon-wrap{background:#e8daef}
+.ch-colors-2{background:linear-gradient(135deg,#fce4ec,#fff)}.ch-colors-2 .ch-icon-wrap{background:#fadbd8}
+.ch-colors-3{background:linear-gradient(135deg,#fff3e0,#fff)}.ch-colors-3 .ch-icon-wrap{background:#fdebd0}
+.ch-colors-4{background:linear-gradient(135deg,#e3f2fd,#fff)}.ch-colors-4 .ch-icon-wrap{background:#d6eaf8}
+.ch-colors-5{background:linear-gradient(135deg,#fffde7,#fff)}.ch-colors-5 .ch-icon-wrap{background:#fef9e7}
+.ch-colors-6{background:linear-gradient(135deg,#e0f2f1,#fff)}.ch-colors-6 .ch-icon-wrap{background:#d1f2eb}
+
+/* ===== QUIZ ===== */
+#quiz{flex-direction:column;background:#faf8f5}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 16px;
+  border-bottom:2px solid #eee;margin-bottom:24px}
+.quiz-back{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #eee;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;
+  transition:all .2s;color:#636e72}
+.quiz-back:hover{border-color:#00b894;color:#00b894}
+.quiz-info{font-size:.85rem;color:#636e72}
+.quiz-pbar{margin-bottom:28px}
+.q-card{max-width:600px;margin:0 auto;background:#fff;border-radius:20px;padding:32px;
+  box-shadow:0 2px 20px rgba(0,0,0,.05)}
+.q-badge{display:inline-block;padding:4px 14px;border-radius:99px;font-size:.75rem;font-weight:600;
+  background:#e8f5e9;color:#00b894;margin-bottom:14px}
+.q-title{font-size:1.15rem;font-weight:600;line-height:1.6;margin-bottom:20px;color:#2d3436}
+.code-block{background:#2d3436;border-radius:12px;padding:16px 20px;
+  font-family:'JetBrains Mono',monospace;font-size:.85rem;line-height:1.7;color:#dfe6e9;margin-bottom:20px}
+.kw{color:#ff7675}.str{color:#74b9ff}.fn{color:#a29bfe}.num{color:#81ecec}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.opt{width:100%;text-align:left;padding:14px 16px;background:#faf8f5;border:2px solid #eee;
+  border-radius:12px;font-size:.95rem;cursor:pointer;transition:all .2s;display:flex;
+  align-items:center;gap:12px;color:#2d3436;font-family:inherit}
+.opt:hover{border-color:#00b894;background:#e8f5e9;transform:translateX(4px)}
+.opt.selected{border-color:#00b894;background:#e8f5e9}
+.opt.correct{border-color:#00b894;background:#d5f5e3}
+.opt.wrong{border-color:#e17055;background:#ffeaa7;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opt-key{width:30px;height:30px;border-radius:8px;background:#eee;display:flex;align-items:center;
+  justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0}
+.opt.correct .opt-key{background:#00b894;color:#fff}
+.opt.wrong .opt-key{background:#e17055;color:#fff}
+.opt-text{font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.explain{padding:16px;border-radius:12px;margin-top:16px;font-size:.88rem;line-height:1.6;
+  animation:fadeUp .3s ease-out}
+.explain.ok{background:#d5f5e3;border-left:4px solid #00b894}
+.explain.no{background:#ffeaa7;border-left:4px solid #e17055}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.encourage{font-weight:700;margin-bottom:6px;display:block}
+.quiz-btns{display:flex;justify-content:flex-end;margin-top:20px;gap:12px}
+.hint-box{padding:12px 16px;background:#fff9e6;border:2px solid #ffeaa7;border-radius:12px;
+  font-size:.85rem;color:#e17055;margin-bottom:14px;animation:fadeUp .3s ease-out}
+
+/* ===== RESULT ===== */
+#result{align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#e8f5e9,#faf8f5)}
+.res-icon{font-size:5rem;animation:bounceIn .6s ease-out}
+@keyframes bounceIn{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+.res-score{font-size:2.5rem;font-weight:800;color:#00b894;margin:16px 0 4px}
+.res-label{color:#636e72;margin-bottom:24px;font-size:1.05rem}
+.res-stats{display:flex;gap:12px;justify-content:center;margin-bottom:28px}
+.res-stat{padding:16px 24px;background:#fff;border:2px solid #eee;border-radius:16px;min-width:90px}
+.res-sv{font-size:1.5rem;font-weight:700;display:block}
+.res-sl{font-size:.7rem;color:#b2bec3;margin-top:4px}
+.res-xp{font-size:1.1rem;font-weight:700;color:#e17055;margin-bottom:28px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.res-btns{display:flex;gap:12px;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div style="max-width:480px;padding:32px">
+  <div class="home-logo">🐍</div>
+  <h1 class="home-title"><span class="text-green">蛇蛇</span>学院</h1>
+  <p class="home-sub">和小蛇一起，从零开始学 Python 🌱<br>不用怕犯错，每一步都有鼓励等着你！</p>
+  <div class="input-row">
+    <input class="input" id="nickname" placeholder="取个可爱的昵称吧 🎈" value="">
+  </div>
+  <button class="btn btn-primary" onclick="goMap()" style="width:100%;max-width:400px;font-size:1.1rem;padding:16px">🌟 开始学习之旅</button>
+  <div style="display:flex;justify-content:center;gap:32px;margin-top:36px;color:#b2bec3;font-size:.85rem">
+    <div><span style="font-size:1.3rem;font-weight:700;color:#00b894;display:block">7</span>趣味关卡</div>
+    <div><span style="font-size:1.3rem;font-weight:700;color:#6c5ce7;display:block">100+</span>精选题目</div>
+    <div><span style="font-size:1.3rem;font-weight:700;color:#fd79a8;display:block">0</span>需要基础</div>
+  </div>
+</div>
+</div>
+
+<!-- MAP -->
+<div id="map" class="page">
+<div class="container">
+  <div class="map-header">
+    <div class="user-info">
+      <div class="level-badge">3</div>
+      <div><div class="user-name" id="mapName">小蛇同学</div><div class="user-title">🌱 代码萌芽</div></div>
+    </div>
+    <div class="streak">🔥 连续学习 5 天</div>
+    <div class="xp-section">
+      <div class="xp-label"><span>经验值</span><span>450 / 600</span></div>
+      <div class="xp-bar"><div class="xp-fill" style="width:75%"></div></div>
+    </div>
+  </div>
+  <div class="chapter-path" id="chapters"></div>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="page">
+<div class="container">
+  <div class="quiz-top">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="quiz-back" onclick="goMap()">←</button>
+      <span class="quiz-info" id="qChapter">🌱 初识 Python</span>
+    </div>
+    <div class="quiz-info" id="qProgress">1 / 3</div>
+  </div>
+  <div class="quiz-pbar"><div class="xp-bar"><div class="xp-fill" id="qBar" style="width:33%"></div></div></div>
+  <div class="q-card" id="qCard"></div>
+</div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="page">
+<div style="max-width:480px;padding:32px">
+  <div class="res-icon">🎊</div>
+  <div class="res-score">93分</div>
+  <div class="res-label">太棒啦！你已经迈出了编程的第一步！🐍</div>
+  <div class="res-stats">
+    <div class="res-stat"><span class="res-sv" style="color:#00b894">3</span><span class="res-sl">答对</span></div>
+    <div class="res-stat"><span class="res-sv" style="color:#e17055">0</span><span class="res-sl">答错</span></div>
+    <div class="res-stat"><span class="res-sv" style="color:#6c5ce7">45s</span><span class="res-sl">用时</span></div>
+  </div>
+  <div class="res-xp">🔥 +30 经验值！</div>
+  <div style="display:flex;justify-content:center;gap:4px;font-size:2rem;margin-bottom:24px">
+    <span style="color:#fdcb6e">⭐</span><span style="color:#fdcb6e">⭐</span><span style="color:#fdcb6e">⭐</span>
+  </div>
+  <div class="res-btns">
+    <button class="btn btn-secondary btn-sm" onclick="goMap()">返回地图</button>
+    <button class="btn btn-primary btn-sm" onclick="startQuiz()">继续学习 →</button>
+  </div>
+</div>
+</div>
+
+<script>
+const chaptersData = [
+  {id:1,icon:'🌱',title:'初识 Python',desc:'Hello World、变量和基本输出',prog:80,stars:2,unlocked:true},
+  {id:2,icon:'📦',title:'数据类型',desc:'数字、字符串与类型转换',prog:30,stars:0,unlocked:true},
+  {id:3,icon:'🔀',title:'控制流',desc:'条件判断与循环',prog:0,stars:0,unlocked:true},
+  {id:4,icon:'🔧',title:'函数',desc:'定义函数与参数传递',prog:0,stars:0,unlocked:false},
+  {id:5,icon:'📋',title:'数据结构',desc:'列表、字典与集合',prog:0,stars:0,unlocked:false},
+  {id:6,icon:'📄',title:'文件操作',desc:'文件读写基础',prog:0,stars:0,unlocked:false},
+  {id:7,icon:'🧩',title:'模块与包',desc:'import 与标准库',prog:0,stars:0,unlocked:false},
+];
+
+const questions = [
+  {type:'单选题',title:'以下哪个语句可以正确输出 "Hello, World!"？',code:null,
+   opts:[{k:'A',t:"print('Hello, World!')"},{k:'B',t:"echo('Hello, World!')"},{k:'C',t:"console.log('Hello, World!')"},{k:'D',t:"printf('Hello, World!')"}],
+   ans:'A',exp:'print() 是 Python 的输出函数，就像和电脑说话的方式~',
+   okMsg:'🎉 完美！你的第一步走得很稳！',noMsg:'😊 没关系～Python 用 print() 来"说话"，记住它就好！'},
+  {type:'代码输出',title:'这段代码会输出什么呢？',
+   code:'<span class="kw">name</span> = <span class="str">\'Python\'</span>\n<span class="fn">print</span>(<span class="str">\'Hello, \'</span> + name + <span class="str">\'!\'</span>)',
+   opts:[{k:'A',t:'Hello, Python!'},{k:'B',t:'Hello, name!'},{k:'C',t:"Hello, + name + !"},{k:'D',t:'报错'}],
+   ans:'A',exp:'用 + 号可以把几段文字"粘"在一起，name 里存的是 \'Python\'~',
+   okMsg:'🌈 你已经能读懂代码了！太厉害了！',noMsg:'💡 把 name 想象成一个盒子，里面装着 Python 这个词~'},
+  {type:'单选题',title:'Python 用什么来表示代码块？',code:null,
+   opts:[{k:'A',t:'花括号 {}'},{k:'B',t:'圆括号 ()'},{k:'C',t:'缩进（空格）'},{k:'D',t:'分号 ;'}],
+   ans:'C',exp:'Python 的代码块靠缩进来分，就像写提纲时的层级缩进一样！',
+   okMsg:'✨ 答对了！缩进是 Python 最有趣的特色~',noMsg:'🤗 Python 最特别的地方就是用空格缩进来组织代码哦！'},
+];
+
+let curQ = 0, answered = false;
+
+function show(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function goMap(){
+  const n = document.getElementById('nickname').value.trim();
+  if(n) document.getElementById('mapName').textContent = n;
+  renderChapters(); show('map');
+}
+
+function renderChapters(){
+  const g = document.getElementById('chapters');
+  let html = '';
+  chaptersData.forEach((c,i)=>{
+    if(i>0) html += '<div class="path-line"></div>';
+    html += `<div class="ch-card ch-colors-${i} ${c.unlocked?'':'locked'}" onclick="${c.unlocked?'startQuiz()':''}">
+      <div class="ch-icon-wrap">${c.icon}</div>
+      <div class="ch-body">
+        <div class="ch-title">${c.title}</div>
+        <div class="ch-desc">${c.desc}</div>
+      </div>
+      <div class="ch-right">
+        ${c.prog?`<div class="ch-prog">${c.prog}%</div>`:''}
+        <div class="stars">${[1,2,3].map(s=>`<span class="star ${s<=c.stars?'on':''}">★</span>`).join('')}</div>
+      </div>
+      ${!c.unlocked?'<span class="ch-lock">🔒</span>':''}
+    </div>`;
+  });
+  g.innerHTML = html;
+}
+
+function startQuiz(){ curQ=0; answered=false; renderQ(); show('quiz'); }
+
+function renderQ(){
+  const q = questions[curQ];
+  document.getElementById('qProgress').textContent = `${curQ+1} / ${questions.length}`;
+  document.getElementById('qBar').style.width = ((curQ+1)/questions.length*100)+'%';
+  document.getElementById('qCard').innerHTML = `
+    <span class="q-badge">${q.type}</span>
+    <div class="q-title">${q.title}</div>
+    ${q.code?`<div class="code-block">${q.code}</div>`:''}
+    <div class="opts" id="opts">${q.opts.map(o=>`
+      <button class="opt" data-k="${o.k}" onclick="pick('${o.k}')">
+        <span class="opt-key">${o.k}</span><span class="opt-text">${o.t}</span>
+      </button>`).join('')}
+    </div>
+    <div id="feedback"></div>
+    <div class="quiz-btns">
+      <button class="btn btn-accent btn-sm" id="hintBtn" onclick="showHint()">💡 提示</button>
+      <button class="btn btn-primary btn-sm" id="nextBtn" style="display:none" onclick="nextQ()">下一题 →</button>
+    </div>`;
+  answered = false;
+}
+
+function pick(k){
+  if(answered) return; answered=true;
+  const q=questions[curQ], correct=k===q.ans;
+  document.querySelectorAll('.opt').forEach(o=>{
+    o.style.pointerEvents='none';
+    if(o.dataset.k===q.ans) o.classList.add('correct');
+    else if(o.dataset.k===k&&!correct) o.classList.add('wrong');
+  });
+  document.getElementById('feedback').innerHTML=`<div class="explain ${correct?'ok':'no'}">
+    <span class="encourage">${correct?q.okMsg:q.noMsg}</span>${q.exp}</div>`;
+  document.getElementById('nextBtn').style.display='inline-flex';
+  document.getElementById('hintBtn').style.display='none';
+}
+
+function showHint(){
+  const h=document.createElement('div');h.className='hint-box';
+  h.textContent='💡 小提示：想想 Python 最基本的语法特征~';
+  document.getElementById('opts').before(h);
+  document.getElementById('hintBtn').style.display='none';
+}
+
+function nextQ(){
+  curQ++;
+  if(curQ>=questions.length){show('result');return;}
+  renderQ();
+}
+</script>
+</body>
+</html>

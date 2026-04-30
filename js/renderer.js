@@ -177,6 +177,9 @@ PyQuiz.renderer = (function() {
         '<div class="result-stars">' + starsHtml + '</div>' +
         '<div class="result-btns">' +
           (result.wrongCount > 0 ? '<button class="btn btn-accent btn-sm" onclick="PyQuiz.app.showReview()">📝 查看错题</button>' : '') +
+          '<button class="btn btn-accent btn-sm" onclick="PyQuiz.app.showKnowledge()">📚 基础知识</button>' +
+        '</div>' +
+        '<div class="result-btns" style="margin-top:12px">' +
           '<button class="btn btn-secondary btn-sm" onclick="PyQuiz.app.goMap()">📋 返回地图</button>' +
           '<button class="btn btn-primary btn-sm" onclick="PyQuiz.app.startChapter(' + result.chapterId + ')">🔄 再来一次</button>' +
         '</div>';
@@ -202,6 +205,23 @@ PyQuiz.renderer = (function() {
           '<div class="review-your">❌ 你的答案：' + item.userAnswer + '. ' + escapeHtml(getOptionText(q, item.userAnswer)) + '</div>' +
           '<div class="review-correct">✅ 正确答案：' + q.answer + '. ' + escapeHtml(getOptionText(q, q.answer)) + '</div>' +
           '<div class="review-explain">💡 ' + q.explain + '</div>' +
+        '</div>';
+      }
+      return html;
+    },
+
+    /* Render knowledge base */
+    renderKnowledge: function(chapterId) {
+      var kList = PyQuiz.knowledgeList[chapterId];
+      if (!kList || kList.length === 0) {
+        return '<div style="text-align:center;padding:40px;color:var(--text-mid)">本关暂无基础知识库。</div>';
+      }
+      var html = '';
+      for (var i = 0; i < kList.length; i++) {
+        var item = kList[i];
+        html += '<div class="review-card" style="animation-delay:' + (i * 80) + 'ms">' +
+          '<div class="review-q" style="color:var(--accent);margin-bottom:8px">' + item.title + '</div>' +
+          '<div class="review-explain" style="margin-top:0">' + item.content + '</div>' +
         '</div>';
       }
       return html;

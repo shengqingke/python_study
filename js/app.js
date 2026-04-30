@@ -152,6 +152,12 @@ PyQuiz.app = (function() {
       showPage('review');
     },
 
+    showKnowledge: function() {
+      if (!lastResult) return;
+      document.getElementById('knowledge-list').innerHTML = PyQuiz.renderer.renderKnowledge(lastResult.chapterId);
+      showPage('knowledge');
+    },
+
     backToResult: function() {
       showPage('result');
     }
